@@ -1,7 +1,7 @@
 # CLAUDE.md — `godot-chain`
 
 Activos de Solana en Godot 4 sin que el jugador vea la cadena.
-Proyecto de fin de máster. **Entrega: 30 de noviembre de 2026.** Dedicación: **2 h diarias, 6 días a la semana**. Presupuesto: **unas 44 horas**, sólo la librería (ni la demo ni *Nidada* cuentan), sin margen; calendario en la propuesta, 8.2.
+Proyecto de fin de máster. **Entrega: 30 de noviembre de 2026.** Dedicación: **2 h diarias, 6 días a la semana**. Presupuesto: **unas 44 horas**, sólo la librería (la demo no cuenta), sin margen; calendario en la propuesta, 8.2.
 
 ---
 
@@ -13,7 +13,7 @@ Proyecto de fin de máster. **Entrega: 30 de noviembre de 2026.** Dedicación: *
 | `docs/especificacion/http-contract.md` | Congelado en el bloque 1 | Contrato del que cuelga el resto. Cambiarlo exige decisión explícita |
 | `docs/archivo/` | **Superado, sólo en local** | Ignorado por git. Contiene decisiones **revertidas** (`core` sans-io, Metaplex Token Metadata, `SigningContext`, múltiples backends): citarlo como justificación es un error |
 
-**Regla:** si algo de `docs/archivo/` o de los documentos de *Nidada* parece necesario, se contrasta con
+**Regla:** si algo de `docs/archivo/` parece necesario, se contrasta con
 la propuesta; si no está en ella, no entra.
 
 ---
@@ -30,7 +30,7 @@ la propuesta; si no está en ella, no entra.
    La CI lo comprueba con `grep`. Si aparece, la costura está rota.
 4. **Cero dependencias en `addon/`. GDScript puro. Ningún binario.** Decisión del 5-nov-2026, que
    revierte la GDExtension en Rust. El HTTP pasa por `HTTPRequest` de Godot, sin hilos. La CI lo
-   comprueba. Rust queda sólo en *Nidada*, con sus reglas en `docs/juego/arquitectura-cliente-rust.md` §3.
+   comprueba.
 5. **El juego sólo escribe estado en `settled`.** `applied` es cosmético.
 6. **Nada fuera del hito de la sección 7** de la propuesta. Si surge «ya que estamos,
    añadimos…», la respuesta es no.
@@ -60,15 +60,12 @@ la propuesta; si no está en ella, no entra.
 | `programs/chain-assets/` | Programa Anchor, con `Anchor.toml` y el workspace de Cargo en la raíz del repositorio |
 | `backend/` | TypeScript, Node >= 22. El servicio y su suite de tests |
 | `frontend/` | Dashboard web: consola de administración que sirve el backend en `/admin`, sin compilación |
-| `rust/` | Workspace de Cargo de *Nidada*: `nidada-rules`, `nidada-ext` y `nidada-server` |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla que ejecuta el hito, con una copia del addon que la CI compara con `addon/` |
 | `examples/game-server/` | Servidor de juego mínimo del hito, en TypeScript: autoriza, registra y reenvía las escrituras |
-| `examples/godot-demo/` | Proyecto Godot de *Nidada*, fuera del hito |
 | `examples/Proyecto finalizado/` | Proyecto de ejemplo del curso. Ignorado por git: **nunca lo publiques** |
 | `docs/especificacion/` | Qué se construye: propuesta, contrato HTTP y maqueta de la consola |
 | `docs/seguimiento/` | Qué falta por resolver: preguntas al tutor y verificaciones |
 | `docs/vision-general/` | `guia.md`: explicación legible del proyecto y de sus roles |
-| `docs/juego/` | Diseño, plan y arquitectura en Rust de *Nidada*, fuera del cómputo de horas |
 | `docs/archivo/` | Lo que ya no se sigue. Ignorado por git; sólo contexto, nunca justificación |
 
 ## 4. Disciplina de sesión
@@ -85,9 +82,8 @@ la propuesta; si no está en ella, no entra.
 ## 5. Estado actual
 
 - Bloque 1 (esqueleto, contrato, CI): **hecho**.
-- *Nidada* (`rust/`, `examples/godot-demo/`): J1 (cuidado) y J5 (amigos y visitas) hechos, con límites
-  por IP, tokens con hash y decisiones previas a J3/J4 en `docs/juego/plan.md` §9. **Fuera del hito**
-  desde el 4-nov-2026: no se trabaja en ella para el PFM. Android, tampoco (5-nov-2026).
+- *Nidada*, el juego de mascotas: **quitado del repositorio** el 25-nov-2026 (`rust/`, `examples/godot-demo/` y
+  `docs/juego/`). No forma parte del proyecto; su código sigue en el historial de git. Android, tampoco (5-nov-2026).
 - Bloque 2 (8-nov-2026, rama `bloque-2`): configuración, clave de autoridad con vectores fijos,
   esquema SQLite (con `holders` y la respuesta en `idempotency`), idempotencia y máquina de estados:
   **hecho**. La derivación de claves de jugador y `holder_id`, con vectores fijos, se cerró el 12-nov (V17).
@@ -179,9 +175,4 @@ CHAIN_DEMO_READ_TOKEN=<read_token> godot --path examples/chain-demo   # sin el t
 # Addon: suite en modo MOCK, sin red. Desde la raíz, con Godot 4.7.
 godot --headless --path addon --import             # sólo la primera vez; en Windows puede acabar con error
 godot --headless --path addon --script res://tests/run.gd
-
-cd ../rust            # Sólo Nidada. Git Bash o PowerShell, no WSL; ver rust/README.md
-cargo test
-cargo clippy --all-targets -- -D warnings
-./build-ext.sh        # compila nidada-ext y la copia al proyecto Godot
 ```

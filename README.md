@@ -133,8 +133,6 @@ emisión, pero las existencias quedan limitadas a la entrega inicial.
 | `frontend/` | La consola de administración (dashboard web). La sirve el backend, sin compilación |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: autoriza, registra y reenvía las transferencias |
-| `rust/` | Workspace de Cargo de *Nidada*: reglas, GDExtension y servidor |
-| `examples/godot-demo/` | Proyecto Godot de *Nidada*, un juego de mascotas aparte del hito |
 | `docs/diagramas.md` | Diagramas de arquitectura y de flujo de datos, en Mermaid |
 | `screenshots/` | Capturas de la consola, del explorador y de la demo |
 | `docs/especificacion/propuesta-pfm.md` | **La especificación.** Única fuente de verdad |
@@ -144,18 +142,14 @@ emisión, pero las existencias quedan limitadas a la entrega inicial.
 | `docs/vision-general/manual-del-estudio.md` | Manual para un estudio que adopta `godot-chain`: qué recibe, cómo lo integra, lo opera y qué falta para jugadores reales |
 | `docs/seguimiento/verificaciones.md` | Hechos comprobados, con fecha, y lo que falta por comprobar |
 | `docs/seguimiento/preguntas-tutor.md` | Lo que bloquea el proyecto y no decide quien implementa |
-| `docs/juego/` | Diseño y plan de *Nidada* |
 
 ## Estado
 
-**Librería:** el hito de la sección 7 de la propuesta está hecho y probado de extremo a
+El hito de la sección 7 de la propuesta está hecho y probado de extremo a
 extremo en devnet: el estudio crea el catálogo en la consola, la demo de Godot lee los
 inventarios y pide transferencias, y cada operación pasa por `pending → applied → settled`
 (`docs/seguimiento/verificaciones.md`, V20 y V21). La CI cubre la sección 9 de la propuesta.
 De los entregables del máster falta el vídeo (`docs/seguimiento/entregables.md`).
-
-***Nidada*:** fases J1 (cuidado) y J5 (amigos y visitas) hechas, en escritorio. Es un
-proyecto aparte, fuera del hito, y no usa `godot-chain`. Plan en `docs/juego/plan.md`.
 
 ## Capturas
 
@@ -279,8 +273,6 @@ Lo que este proyecto añade frente a un programa Anchor con wallet en el navegad
 - CLI de Solana, configurada en devnet, para financiar la autoridad del juego
 - Sólo para modificar el programa: Anchor 1.2.2 y Solana 4.1.2, en Linux o WSL. Anchor no
   funciona nativo en Windows. Lanzar el hito no lo necesita: el programa ya está desplegado
-- Sólo para *Nidada*: Rust 1.94.0, fijado en `rust/rust-toolchain.toml`. En Windows, ver
-  `rust/README.md`
 
 ## Instalación y ejecución
 
@@ -349,12 +341,6 @@ godot --headless --path addon --script res://tests/run.gd
 # Programa, en Linux o WSL, desde la raíz
 anchor build                                       # .so e IDL
 cargo test -p chain-assets                         # LiteSVM, sin red
-
-# Sólo Nidada
-cd rust
-cargo test
-cargo clippy --all-targets -- -D warnings
-./build-ext.sh        # compila nidada-ext y la copia al proyecto Godot
 ```
 
 ## Limitaciones aceptadas conscientemente

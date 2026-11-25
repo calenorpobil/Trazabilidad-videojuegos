@@ -356,8 +356,8 @@ línea de corte (8.1).
   el tipo como certificado histórico), se añade una entrada nueva con otro `id` y otro `symbol`
   (`brasa-2`, `BRASA2`). Pasar los saldos al tipo nuevo es una tarea aparte, sin herramienta en v1: una
   transferencia por jugador y tipo.
-- **Quién lo escribe.** Un estudio con el catálogo ya definido en código (como *Nidada* en
-  `nidada-rules`) no lo teclea a mano: lo genera desde su código, y un test comprueba que coinciden.
+- **Quién lo escribe.** Un estudio con el catálogo ya definido en código (por ejemplo, en las
+  tablas de sus reglas de juego) no lo teclea a mano: lo genera desde su código, y un test comprueba que coinciden.
   Es lo único que programa el estudio, y sólo si le interesa evitar la duplicación.
 
 ---
@@ -587,16 +587,14 @@ Monorepo, licencia **MIT OR Apache-2.0**, estos directorios:
 |---|---|
 | `addon/` | `addons/godot_chain/`: el addon, en GDScript puro y sin dependencias |
 | `programs/chain-assets/` | El programa Anchor (4.7), con `Anchor.toml` en la raíz |
-| `rust/` | Workspace de Cargo de *Nidada*: `nidada-rules`, `nidada-ext` y `nidada-server`. Fuera del hito |
 | `backend/` | TypeScript, Node ≥ 22, el servicio y su suite de tests |
 | `frontend/` | El dashboard web: la consola de administración que sirve el backend (sección 3) |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla, que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: TypeScript, `fastify` y `better-sqlite3`, las mismas dependencias que el backend |
-| `examples/godot-demo/` | Proyecto Godot de *Nidada*, fuera del hito |
 
 El servidor de juego del hito vuelve a ser `examples/game-server/`: reutiliza la pila del backend y sólo
-autoriza, guarda el `call_id` antes de llamar (4.4) y reenvía con el `write_key`. `rust/nidada-server`
-sigue siendo el servidor de *Nidada*.
+autoriza, guarda el `call_id` antes de llamar (4.4) y reenvía con el `write_key`. *Nidada*, el juego
+de mascotas, salió del repositorio el 25 de noviembre: no forma parte del proyecto.
 
 **Stack del backend, fijado a versión exacta en `package.json`:**
 
