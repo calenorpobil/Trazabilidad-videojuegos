@@ -66,6 +66,7 @@ la propuesta; si no está en ella, no entra.
 | `docs/especificacion/` | Qué se construye: propuesta, contrato HTTP y maqueta de la consola |
 | `docs/seguimiento/` | Qué falta por resolver: preguntas al tutor y verificaciones |
 | `docs/entregables/` | Diagramas (`.md` y `.pdf`) y una copia del README, para la entrega. Si cambia el README, se vuelve a copiar con los enlaces ajustados |
+| `docs/herramientas/` | `exportar-pdf.cjs`: regenera `diagramas.pdf` desde el Markdown, con Chromium (Playwright) |
 | `docs/vision-general/` | `guia.md`: explicación legible del proyecto y de sus roles |
 | `docs/archivo/` | Lo que ya no se sigue. Ignorado por git; sólo contexto, nunca justificación |
 
@@ -172,6 +173,9 @@ cd examples/game-server && npm ci && npm run typecheck && npm test
 GAME_SERVER_WRITE_KEY=<write_key> npm start          # 127.0.0.1:8788
 npm run seed-demo     # datos de demo por la API: una colección y tres tipos para player-a; repetible (SEED_TAG)
 CHAIN_DEMO_READ_TOKEN=<read_token> godot --path examples/chain-demo   # sin el token, modo MOCK
+
+# PDF de los diagramas, desde la raíz, cuando cambia diagramas.md. Instrucciones en la cabecera del script.
+NODE_PATH=<carpeta con playwright>/node_modules node docs/herramientas/exportar-pdf.cjs
 
 # Addon: suite en modo MOCK, sin red. Desde la raíz, con Godot 4.7.
 godot --headless --path addon --import             # sólo la primera vez; en Windows puede acabar con error

@@ -10,7 +10,7 @@ repositorio y un vídeo de 5 minutos** (revisión del 21 de noviembre): no hay m
 | `LICENSE` | Hecho | `LICENSE` declara la licencia dual y apunta a `LICENSE-MIT` y `LICENSE-APACHE` |
 | 5 tests o más | Hecho | Unos 200 en el backend, 30 del programa con LiteSVM, 15 del servidor de juego y la suite del addon |
 | Programa Anchor en devnet, Program ID en el README | Hecho | README, «Programa `chain-assets`» |
-| Diagramas de arquitectura y de flujo de datos, en Mermaid | Hecho | `docs/entregables/diagramas.md`: 7 diagramas, comprobados con Mermaid 11. Exportados en `docs/entregables/diagramas.pdf` |
+| Diagramas de arquitectura y de flujo de datos, en Mermaid | Hecho | `docs/entregables/diagramas.md`: 7 diagramas, comprobados con Mermaid 11. Exportados en `docs/entregables/diagramas.pdf` con `docs/herramientas/exportar-pdf.cjs` |
 | 5 capturas o más en `screenshots/` | Hecho | 5 en devnet y la demo en MOCK, enlazadas en el README. Lista abajo |
 | Vídeo de 5 minutos como máximo | **Guion hecho** | `docs/seguimiento/guion-video.md` |
 | README: descripción, problema, tecnologías, arquitectura, instalación, Program ID, casos de uso, innovaciones | Hecho | README |

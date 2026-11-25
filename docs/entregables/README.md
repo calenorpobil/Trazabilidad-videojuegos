@@ -134,6 +134,7 @@ emisión, pero las existencias quedan limitadas a la entrega inicial.
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: autoriza, registra y reenvía las transferencias |
 | `docs/entregables/` | Entregables del máster: diagramas de arquitectura y de flujo de datos, en Mermaid (`diagramas.md`) y en PDF, y una copia de este README |
+| `docs/herramientas/exportar-pdf.cjs` | Regenera el PDF de los diagramas desde el Markdown |
 | `screenshots/` | Capturas de la consola, del explorador y de la demo |
 | `docs/especificacion/propuesta-pfm.md` | **La especificación.** Única fuente de verdad |
 | `docs/especificacion/http-contract.md` | **Contrato HTTP, congelado.** El artefacto del que cuelga todo |
