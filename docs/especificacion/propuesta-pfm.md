@@ -181,7 +181,7 @@ exige.** Lo que no resuelven está en la sección 14.
 | Código fuente | 30 % | MVP funcional, código limpio, 5 tests o más, README completo | Hito de la sección 7, secciones 8 y 9 |
 | Programa Solana (Anchor) | 25 % | 5 instrucciones o más, PDAs, validaciones, seguridad, comentarios, desplegado en devnet con Program ID visible | `chain-assets` (4.7) |
 | Vídeo | 15 % | 5 minutos como máximo, 720p, voz, demostración práctica con transacción en un explorador, enlace público | Guion: el hito de la sección 7 |
-| Documentación | 10 % | Diagramas de arquitectura y de flujo de datos (Mermaid preferido, `docs/diagramas.md`), comentarios, 5 capturas o más en `screenshots/` | Último bloque de la sección 8. Las capturas salen del dashboard web (sección 3) |
+| Documentación | 10 % | Diagramas de arquitectura y de flujo de datos (Mermaid preferido, `docs/entregables/diagramas.md`), comentarios, 5 capturas o más en `screenshots/` | Último bloque de la sección 8. Las capturas salen del dashboard web (sección 3) |
 | Innovación | 15 % | Diferenciarse del esqueleto base y documentar qué se añade | Activos Token-2022 reales, jugador sin wallet, firmante único, idempotencia, `applied`/`settled`, cliente Godot |
 | IA y MCP | 5 % | Documentar el uso de IA; MCP es opcional | Sección del README sobre el uso de Claude Code |
 

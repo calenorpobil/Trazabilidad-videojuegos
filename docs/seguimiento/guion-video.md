@@ -23,7 +23,7 @@ bloque 6, no la demostración.
       sin esperar, crear antes uno con `npm run seed-demo` (con un `SEED_TAG` nuevo).
 - [ ] Una transferencia de A a B ya hecha y en `settled`, por si devnet tarda en la toma: su enlace al
       explorador sirve de plan B para el bloque 4.
-- [ ] Pestañas abiertas: la consola en `http://127.0.0.1:8787/admin`, `docs/diagramas.md` en GitHub (los
+- [ ] Pestañas abiertas: la consola en `http://127.0.0.1:8787/admin`, `docs/entregables/diagramas.md` en GitHub (los
       diagramas se ven renderizados) y el programa en el explorador
       (`https://explorer.solana.com/address/4SUNiKmyk4QtXhU2oNGn6uiXiSUevRdmXpZdRFXPeLNz?cluster=devnet`).
 - [ ] Grabación a 1280×720 o 1920×1080, con el micrófono probado. Zoom del navegador al 125 % para que
@@ -54,7 +54,7 @@ habla de la cadena, y los objetos son tokens Token-2022 reales.»
 
 ### 2. Arquitectura (0:30 – 1:05)
 
-**Pantalla:** `docs/diagramas.md`, diagrama 1.
+**Pantalla:** `docs/entregables/diagramas.md`, diagrama 1.
 
 - El juego **sólo lee** directamente. Las escrituras van al servidor de juego, que decide si se permiten
   y quién da, y las reenvía con su credencial. «Una clave dentro del binario se extrae en minutos, y
@@ -101,7 +101,7 @@ habla de la cadena, y los objetos son tokens Token-2022 reales.»
 
 ### 5. Seguridad y fiabilidad (3:15 – 3:55)
 
-**Pantalla:** `docs/diagramas.md`, diagramas 2 y 7.
+**Pantalla:** `docs/entregables/diagramas.md`, diagramas 2 y 7.
 
 - **Idempotencia.** «Cada escritura lleva una clave que el addon calcula a partir de un identificador del
   juego. Se guarda antes de llamar a Solana, así que si la red falla y el juego repite la petición, la

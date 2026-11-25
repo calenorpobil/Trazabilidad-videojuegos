@@ -90,7 +90,7 @@ programa no define roles propios (ver `docs/vision-general/guia.md`).
 
 ### Diagramas
 
-Arquitectura y flujo de datos, en Mermaid, en [`docs/diagramas.md`](docs/diagramas.md): las piezas y sus
+Arquitectura y flujo de datos, en Mermaid, en [`docs/entregables/diagramas.md`](docs/entregables/diagramas.md): las piezas y sus
 credenciales, una transferencia de extremo a extremo, la creación de un tipo, la lectura del inventario,
 los estados de una operación, las cuentas en la cadena y quién firma como autoridad.
 
@@ -133,7 +133,7 @@ emisión, pero las existencias quedan limitadas a la entrega inicial.
 | `frontend/` | La consola de administración (dashboard web). La sirve el backend, sin compilación |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: autoriza, registra y reenvía las transferencias |
-| `docs/diagramas.md` | Diagramas de arquitectura y de flujo de datos, en Mermaid |
+| `docs/entregables/` | Entregables del máster: diagramas de arquitectura y de flujo de datos, en Mermaid (`diagramas.md`) y en PDF, y una copia de este README |
 | `screenshots/` | Capturas de la consola, del explorador y de la demo |
 | `docs/especificacion/propuesta-pfm.md` | **La especificación.** Única fuente de verdad |
 | `docs/especificacion/http-contract.md` | **Contrato HTTP, congelado.** El artefacto del que cuelga todo |

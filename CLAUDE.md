@@ -65,6 +65,7 @@ la propuesta; si no está en ella, no entra.
 | `examples/Proyecto finalizado/` | Proyecto de ejemplo del curso. Ignorado por git: **nunca lo publiques** |
 | `docs/especificacion/` | Qué se construye: propuesta, contrato HTTP y maqueta de la consola |
 | `docs/seguimiento/` | Qué falta por resolver: preguntas al tutor y verificaciones |
+| `docs/entregables/` | Diagramas (`.md` y `.pdf`) y una copia del README, para la entrega. Si cambia el README, se vuelve a copiar con los enlaces ajustados |
 | `docs/vision-general/` | `guia.md`: explicación legible del proyecto y de sus roles |
 | `docs/archivo/` | Lo que ya no se sigue. Ignorado por git; sólo contexto, nunca justificación |
 
