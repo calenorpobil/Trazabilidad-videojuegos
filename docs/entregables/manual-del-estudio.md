@@ -5,7 +5,7 @@ usa y se opera, desde las decisiones previas hasta el día a día.
 
 Está escrito para el equipo del estudio: el responsable técnico, quien programa en Godot, quien programa
 el servidor de juego y quien gestiona el catálogo. Los comandos concretos no se repiten aquí: están en
-[`lanzar-el-proyecto.md`](lanzar-el-proyecto.md), al que este manual remite por secciones.
+[`lanzar-el-proyecto.md`](../vision-general/lanzar-el-proyecto.md), al que este manual remite por secciones.
 
 > **Estado de v1.** Funciona en **devnet**, la red de pruebas de Solana, y se ha probado de extremo a
 > extremo con todas las piezas en una misma máquina. No está preparado para jugadores reales ni para
@@ -93,7 +93,7 @@ Hay que tomarlas antes de crear el juego. Ninguna se puede cambiar después sin 
 
 ## 4. Puesta en marcha
 
-Se hace una vez por juego. Cada paso remite a [`lanzar-el-proyecto.md`](lanzar-el-proyecto.md).
+Se hace una vez por juego. Cada paso remite a [`lanzar-el-proyecto.md`](../vision-general/lanzar-el-proyecto.md).
 
 1. **Instalar las dependencias** del backend (lanzamiento, 3.1).
 2. **Generar la semilla y las tres credenciales** en una carpeta fuera del repositorio, con su `env.sh`

@@ -8,8 +8,7 @@ Activos de Solana en Godot 4 sin que el jugador vea la cadena.
 > restricciones. Verifica el texto vigente de las tres políticas antes de publicar: son
 > la razón más común por la que un juego con activos on-chain no llega a la tienda.
 >
-> *Pendiente de contrastar con el texto literal actual de las tres políticas
-> (`docs/seguimiento/verificaciones.md`, P4) antes de la entrega.*
+> *Pendiente de contrastar con el texto literal actual de las tres políticas antes de la entrega.*
 
 ---
 
@@ -133,24 +132,20 @@ emisión, pero las existencias quedan limitadas a la entrega inicial.
 | `frontend/` | La consola de administración (dashboard web). La sirve el backend, sin compilación |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: autoriza, registra y reenvía las transferencias |
-| `docs/entregables/` | Entregables del máster: diagramas de arquitectura y de flujo de datos, en Mermaid (`diagramas.md`) y en PDF, y una copia de este README |
-| `docs/herramientas/exportar-pdf.cjs` | Regenera el PDF de los diagramas desde el Markdown |
+| `docs/entregables/` | Entregables del máster: diagramas de arquitectura y de flujo de datos, en Mermaid (`diagramas.md`) y en PDF, el manual del estudio y una copia de este README |
 | `screenshots/` | Capturas de la consola, del explorador y de la demo |
 | `docs/especificacion/propuesta-pfm.md` | **La especificación.** Única fuente de verdad |
 | `docs/especificacion/http-contract.md` | **Contrato HTTP, congelado.** El artefacto del que cuelga todo |
 | `docs/vision-general/guia.md` | Explicación legible del proyecto: actores, roles y quién manda sobre los activos |
 | `docs/vision-general/lanzar-el-proyecto.md` | Cómo levantar el hito paso a paso, en devnet o sin red |
-| `docs/vision-general/manual-del-estudio.md` | Manual para un estudio que adopta `godot-chain`: qué recibe, cómo lo integra, lo opera y qué falta para jugadores reales |
-| `docs/seguimiento/verificaciones.md` | Hechos comprobados, con fecha, y lo que falta por comprobar |
-| `docs/seguimiento/preguntas-tutor.md` | Lo que bloquea el proyecto y no decide quien implementa |
+| `docs/entregables/manual-del-estudio.md` | Manual para un estudio que adopta `godot-chain`: qué recibe, cómo lo integra, lo opera y qué falta para jugadores reales. También en PDF |
 
 ## Estado
 
 El hito de la sección 7 de la propuesta está hecho y probado de extremo a
 extremo en devnet: el estudio crea el catálogo en la consola, la demo de Godot lee los
-inventarios y pide transferencias, y cada operación pasa por `pending → applied → settled`
-(`docs/seguimiento/verificaciones.md`, V20 y V21). La CI cubre la sección 9 de la propuesta.
-De los entregables del máster falta el vídeo (`docs/seguimiento/entregables.md`).
+inventarios y pide transferencias, y cada operación pasa por `pending → applied → settled`.
+La CI cubre la sección 9 de la propuesta. De los entregables del máster falta el vídeo.
 
 ## Capturas
 
@@ -203,8 +198,7 @@ de cada operación.*
 ## Vídeo
 
 Demostración en 5 minutos: el estudio crea un tipo en la consola, el juego da una unidad de A a B y la
-transacción se ve en el explorador de Solana. **Enlace pendiente de publicar.** Guion en
-`docs/seguimiento/guion-video.md`.
+transacción se ve en el explorador de Solana. **Enlace pendiente de publicar.**
 
 ## Programa `chain-assets`
 
@@ -300,8 +294,7 @@ npm start
 ```
 
 Para rotar más adelante: parar el backend, `curl -H "$H" -X POST $B/transit/keys/chain-authority/rotate`,
-financiar la dirección nueva, `npm run rotate-authority` y arrancar. Prueba en devnet:
-`docs/seguimiento/verificaciones.md`, V23.
+financiar la dirección nueva, `npm run rotate-authority` y arrancar. Probado en devnet.
 
 **Como lo tendría un estudio.** OpenBao con almacenamiento `raft` en un volumen (OpenBao 2.7 ya no
 tiene `file`), inicializado con claves de desellado (`POST /v1/sys/init`) y desellado tras cada
@@ -381,7 +374,7 @@ Son decisiones, no defectos:
 11. **Cada tipo que recibe un jugador por primera vez cuesta un depósito que no se recupera.**
     La autoridad paga la cuenta de tenencia, 0,00152 SOL, y en v1 no se puede cerrar: hacerlo
     exige la firma del jugador, que sería una segunda firma. El coste crece con jugadores × tipos
-    distintos por jugador, no con las unidades (`docs/seguimiento/verificaciones.md`, V22).
+    distintos por jugador, no con las unidades.
 12. **El servidor de juego de ejemplo acepta todas las peticiones.** No autentica al jugador:
     pone siempre como emisor de una transferencia al configurado en `GAME_SERVER_PLAYER`, y
     cualquiera que llegue a él puede mover sus objetos. El hueco es a propósito: saber qué
@@ -498,13 +491,12 @@ commits llevan la línea `Co-Authored-By` de Claude. Cómo se ha usado:
 - **Una sesión por bloque del plan**, que empieza pegando el bloque y acaba con la CI en verde y un commit.
 - **Leer, no recordar.** Antes de tocar Token-2022 o Anchor, la sesión lee la documentación oficial vigente
   o el código fuente: el orden de inicialización de las extensiones y el cálculo del espacio TLV son el tipo
-  de detalle que un modelo reconstruye de memoria a medias. Cada hecho comprobado queda con su fecha y su
-  fuente en `docs/seguimiento/verificaciones.md`.
+  de detalle que un modelo reconstruye de memoria a medias. Cada hecho comprobado queda anotado con su fecha y
+  su fuente.
 - **Tests antes que la implementación** en los dos sitios donde un error es caro y silencioso: los vectores
   fijos de derivación de claves y el invariante de firmante único.
 - **Las decisiones son del autor.** El modelo propone opciones con sus costes (las preguntas P1 a P14 de las
-  verificaciones); el autor elige, y lo que no le corresponde decidir a ninguno de los dos va al tutor
-  (`docs/seguimiento/preguntas-tutor.md`).
+  verificaciones); el autor elige, y lo que no le corresponde decidir a ninguno de los dos va al tutor.
 
 ## Autor
 

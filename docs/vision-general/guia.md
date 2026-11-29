@@ -88,8 +88,7 @@ sigue haciendo falta, porque de ella salen las direcciones de los jugadores.
 
 Por eso son de naturaleza distinta: una credencial filtrada se cambia y se olvida; la semilla filtrada
 compromete el juego entero, o, con la autoridad en OpenBao, los objetos de los jugadores. Es la
-limitación 2 del README. La prueba de la autoridad en OpenBao está en
-`docs/seguimiento/verificaciones.md`, V23.
+limitación 2 del README. La autoridad en OpenBao está probada en devnet.
 
 ## El hueco del ejemplo: quién es el jugador
 
