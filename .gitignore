@@ -35,10 +35,14 @@ recursos/
 # Exportaciones de documentos: la fuente es el .md. Salvo las que acompañan a la entrega del máster
 docs/**/*.pdf
 !docs/entregables/diagramas.pdf
-!docs/vision-general/manual-del-estudio.pdf
+!docs/entregables/manual-del-estudio.pdf
 
 # Documentos superados: sólo contexto local
 docs/archivo/
+# Seguimiento interno (verificaciones, preguntas al tutor, guion): sólo en local
+docs/seguimiento/
+# Herramientas de documentación (exportar a PDF): sólo en local
+docs/herramientas/
 
 # Anchor: target/ es un enlace a ext4 dentro de WSL (disco C: casi lleno)
 /target

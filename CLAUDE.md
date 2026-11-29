@@ -64,9 +64,9 @@ la propuesta; si no está en ella, no entra.
 | `examples/game-server/` | Servidor de juego mínimo del hito, en TypeScript: autoriza, registra y reenvía las escrituras |
 | `examples/Proyecto finalizado/` | Proyecto de ejemplo del curso. Ignorado por git: **nunca lo publiques** |
 | `docs/especificacion/` | Qué se construye: propuesta, contrato HTTP y maqueta de la consola |
-| `docs/seguimiento/` | Qué falta por resolver: preguntas al tutor y verificaciones |
-| `docs/entregables/` | Diagramas (`.md` y `.pdf`) y una copia del README, para la entrega. Si cambia el README, se vuelve a copiar con los enlaces ajustados |
-| `docs/herramientas/` | `exportar-pdf.cjs`: regenera `diagramas.pdf` desde el Markdown, con Chromium (Playwright) |
+| `docs/seguimiento/` | Qué falta por resolver: preguntas al tutor, verificaciones, entregables y guion del vídeo. **Ignorado por git, sólo en local**: el README no lo enlaza |
+| `docs/entregables/` | Diagramas y manual del estudio (`.md` y `.pdf`) y una copia del README, para la entrega. Si cambia el README, se vuelve a copiar con los enlaces ajustados |
+| `docs/herramientas/` | `exportar-pdf.cjs`: regenera `diagramas.pdf` desde el Markdown, con Chromium (Playwright). **Ignorado por git, sólo en local** |
 | `docs/vision-general/` | `guia.md`: explicación legible del proyecto y de sus roles |
 | `docs/archivo/` | Lo que ya no se sigue. Ignorado por git; sólo contexto, nunca justificación |
 
