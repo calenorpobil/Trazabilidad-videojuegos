@@ -23,7 +23,7 @@ bloque 6, no la demostración.
       sin esperar, crear antes uno con `npm run seed-demo` (con un `SEED_TAG` nuevo).
 - [ ] Una transferencia de A a B ya hecha y en `settled`, por si devnet tarda en la toma: su enlace al
       explorador sirve de plan B para el bloque 4.
-- [ ] Pestañas abiertas: la consola en `http://127.0.0.1:8787/admin`, `docs/diagramas.md` en GitHub (los
+- [ ] Pestañas abiertas: la consola en `http://127.0.0.1:8787/admin`, `docs/entregables/diagramas.md` en GitHub (los
       diagramas se ven renderizados) y el programa en el explorador
       (`https://explorer.solana.com/address/4SUNiKmyk4QtXhU2oNGn6uiXiSUevRdmXpZdRFXPeLNz?cluster=devnet`).
 - [ ] Grabación a 1280×720 o 1920×1080, con el micrófono probado. Zoom del navegador al 125 % para que
@@ -54,7 +54,7 @@ habla de la cadena, y los objetos son tokens Token-2022 reales.»
 
 ### 2. Arquitectura (0:30 – 1:05)
 
-**Pantalla:** `docs/diagramas.md`, diagrama 1.
+**Pantalla:** `docs/entregables/diagramas.md`, diagrama 1.
 
 - El juego **sólo lee** directamente. Las escrituras van al servidor de juego, que decide si se permiten
   y quién da, y las reenvía con su credencial. «Una clave dentro del binario se extrae en minutos, y
@@ -93,11 +93,15 @@ habla de la cadena, y los objetos son tokens Token-2022 reales.»
      como delegado permanente.»
    - La instrucción `transfer` de `chain-assets` y, dentro, la transferencia de Token-2022 por CPI.
    - Los cambios de saldo de los dos tenedores.
-5. **Inventario** en la consola, `player-b`: 1 arco, leído de la cadena.
+5. **Inventario** en la consola, `player-b`: 1 arco, leído de la cadena. **Verificación**, sin fiarse
+   del backend: abrir el enlace del mint del arco. «La autoridad del mint es la cuenta `Game` de este
+   juego, la misma que da la vista Despliegue: sólo `chain-assets` puede emitir un arco que pase por
+   bueno.» Si sobra tiempo, el enlace de la cuenta de `player-b`, pestaña Tokens: el mismo mint con
+   saldo 1. Los metadatos ya se vieron en el bloque 3: aquí basta la autoridad (unos 15 s).
 
 ### 5. Seguridad y fiabilidad (3:15 – 3:55)
 
-**Pantalla:** `docs/diagramas.md`, diagramas 2 y 7.
+**Pantalla:** `docs/entregables/diagramas.md`, diagramas 2 y 7.
 
 - **Idempotencia.** «Cada escritura lleva una clave que el addon calcula a partir de un identificador del
   juego. Se guarda antes de llamar a Solana, así que si la red falla y el juego repite la petición, la
@@ -125,7 +129,7 @@ habla de la cadena, y los objetos son tokens Token-2022 reales.»
 ## Después de grabar
 
 - [ ] Duración **menor de 5:00** en el fichero final, no en el montaje.
-- [ ] Revisar a 720p que se leen los estados y la firma del explorador.
+- [ ] Revisar a 720p que se leen los estados y la firma y la autoridad del mint en el explorador.
 - [ ] Subir con enlace público (YouTube «oculto» sirve si cualquiera con el enlace puede verlo) y probar
       el enlace en una ventana privada.
 - [ ] Poner el enlace en el README, sección «Vídeo».

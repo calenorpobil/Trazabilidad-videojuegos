@@ -1,8 +1,7 @@
-# Workspace del programa on-chain `chain-assets` (propuesta, 4.7). El Rust de Nidada vive
-# aparte, en rust/, con su propio workspace.
+# Workspace del programa on-chain `chain-assets` (propuesta, 4.7).
 [workspace]
 members = ["programs/*"]
-exclude = ["rust", "examples"]
+exclude = ["examples"]
 resolver = "2"
 
 [profile.release]

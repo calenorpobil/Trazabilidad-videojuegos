@@ -1,3 +1,0 @@
-# Binarios de la GDExtension: se generan con rust/build-ext.sh, no se versionan.
-*
-!.gitignore

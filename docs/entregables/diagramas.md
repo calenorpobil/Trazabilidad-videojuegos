@@ -283,7 +283,7 @@ flowchart LR
     mint -- "Guarda el saldo de B<br/>de ese tipo" --> ataB
     holderA -. "Es su dueño, pero no firma<br/>dueño" .- ataA
     holderB -. "Es su dueño, pero no firma<br/>dueño" .- ataB
-    game -- "Mueve las unidades sin firma de A<br/>transfer como<br/>delegado permanente" --> ataA
+    game -- "En transfer, saca unidades de la cuenta de A<br/>sin que A firme<br/>(es delegado permanente del tipo)" --> ataA
     ataA -- "Pasan de A a B<br/>unidades" --> ataB
 ```
 

@@ -23,8 +23,9 @@ marcha.
 
 El responsable del proyecto decidió el 6 de octubre **volver a escribir el cliente en Rust como
 GDExtension** (`godot-chain`), revirtiendo el recorte más grande de la sección 2. El desarrollo
-detallado de esa decisión —toolchain de Android, estructura, CI, presupuesto— está en
-`docs/juego/arquitectura-cliente-rust.md`, que no la reabre. Esta revisión traslada a la propuesta lo que
+detallado de esa decisión —toolchain de Android, estructura, CI, presupuesto— estaba en
+`docs/juego/arquitectura-cliente-rust.md`, que no la reabre; salió del repositorio con *Nidada* el 25 de
+noviembre y sigue en el historial de git. Esta revisión traslada a la propuesta lo que
 cambia: secciones 2, 3, 4.6, 6, 8, 9, 10, 11, 12, 13, 14 y 15. **No cambia:** el backend (TypeScript),
 el contrato HTTP (congelado), el hito de la sección 7, y los invariantes 1, 2, 3, 5, 6, 7 y 8 de
 `CLAUDE.md`. Lo que queda abierto es la **Q7** (sección 14): las horas extra.
@@ -63,7 +64,8 @@ reducida. El plan de la sección 8 se ordena por esa fecha.
 Por último, el responsable decide **volver al addon en GDScript puro**, revirtiendo la GDExtension en Rust del
 6 de octubre, y fija su dedicación en **2 h diarias, 6 días a la semana**. Son unas 40 h hasta el 29 de
 noviembre, así que se aplica la línea de corte desde el principio (8.1) y el presupuesto queda en **unas
-44 h**. Rust sigue sólo en *Nidada*, y su documento pasa a `docs/juego/`. Las menciones a Rust en las
+44 h**. Rust sigue sólo en *Nidada*, y su documento pasa a `docs/juego/`, que salió del repositorio con
+*Nidada* el 25 de noviembre. Las menciones a Rust en las
 revisiones anteriores son historia.
 
 ### Revisión del 8 de noviembre de 2026
@@ -181,7 +183,7 @@ exige.** Lo que no resuelven está en la sección 14.
 | Código fuente | 30 % | MVP funcional, código limpio, 5 tests o más, README completo | Hito de la sección 7, secciones 8 y 9 |
 | Programa Solana (Anchor) | 25 % | 5 instrucciones o más, PDAs, validaciones, seguridad, comentarios, desplegado en devnet con Program ID visible | `chain-assets` (4.7) |
 | Vídeo | 15 % | 5 minutos como máximo, 720p, voz, demostración práctica con transacción en un explorador, enlace público | Guion: el hito de la sección 7 |
-| Documentación | 10 % | Diagramas de arquitectura y de flujo de datos (Mermaid preferido, `docs/diagramas.md`), comentarios, 5 capturas o más en `screenshots/` | Último bloque de la sección 8. Las capturas salen del dashboard web (sección 3) |
+| Documentación | 10 % | Diagramas de arquitectura y de flujo de datos (Mermaid preferido, `docs/entregables/diagramas.md`), comentarios, 5 capturas o más en `screenshots/` | Último bloque de la sección 8. Las capturas salen del dashboard web (sección 3) |
 | Innovación | 15 % | Diferenciarse del esqueleto base y documentar qué se añade | Activos Token-2022 reales, jugador sin wallet, firmante único, idempotencia, `applied`/`settled`, cliente Godot |
 | IA y MCP | 5 % | Documentar el uso de IA; MCP es opcional | Sección del README sobre el uso de Claude Code |
 
@@ -356,8 +358,8 @@ línea de corte (8.1).
   el tipo como certificado histórico), se añade una entrada nueva con otro `id` y otro `symbol`
   (`brasa-2`, `BRASA2`). Pasar los saldos al tipo nuevo es una tarea aparte, sin herramienta en v1: una
   transferencia por jugador y tipo.
-- **Quién lo escribe.** Un estudio con el catálogo ya definido en código (como *Nidada* en
-  `nidada-rules`) no lo teclea a mano: lo genera desde su código, y un test comprueba que coinciden.
+- **Quién lo escribe.** Un estudio con el catálogo ya definido en código (por ejemplo, en las
+  tablas de sus reglas de juego) no lo teclea a mano: lo genera desde su código, y un test comprueba que coinciden.
   Es lo único que programa el estudio, y sólo si le interesa evitar la duplicación.
 
 ---
@@ -587,16 +589,14 @@ Monorepo, licencia **MIT OR Apache-2.0**, estos directorios:
 |---|---|
 | `addon/` | `addons/godot_chain/`: el addon, en GDScript puro y sin dependencias |
 | `programs/chain-assets/` | El programa Anchor (4.7), con `Anchor.toml` en la raíz |
-| `rust/` | Workspace de Cargo de *Nidada*: `nidada-rules`, `nidada-ext` y `nidada-server`. Fuera del hito |
 | `backend/` | TypeScript, Node ≥ 22, el servicio y su suite de tests |
 | `frontend/` | El dashboard web: la consola de administración que sirve el backend (sección 3) |
 | `examples/chain-demo/` | Proyecto Godot de la demo sencilla, que ejecuta el hito |
 | `examples/game-server/` | Servidor de juego mínimo del hito: TypeScript, `fastify` y `better-sqlite3`, las mismas dependencias que el backend |
-| `examples/godot-demo/` | Proyecto Godot de *Nidada*, fuera del hito |
 
 El servidor de juego del hito vuelve a ser `examples/game-server/`: reutiliza la pila del backend y sólo
-autoriza, guarda el `call_id` antes de llamar (4.4) y reenvía con el `write_key`. `rust/nidada-server`
-sigue siendo el servidor de *Nidada*.
+autoriza, guarda el `call_id` antes de llamar (4.4) y reenvía con el `write_key`. *Nidada*, el juego
+de mascotas, salió del repositorio el 25 de noviembre: no forma parte del proyecto.
 
 **Stack del backend, fijado a versión exacta en `package.json`:**
 

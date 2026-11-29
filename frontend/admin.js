@@ -36,6 +36,20 @@ function actionHtml(o) {
   return html;
 }
 
+/*
+ * Longitud máxima de los campos (data-max). No se usa maxlength porque cuenta unidades UTF-16 y el
+ * backend (server.ts, text()) y el programa (chars()) cuentan puntos de código: un emoji gastaba dos.
+ * Se cuenta sobre el valor recortado, que es lo que se envía. Un solo listener cubre también las
+ * filas de cualidades que se añaden después.
+ */
+const codePoints = s => [...s].length;
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement) || !el.dataset.max) return;
+  const max = Number(el.dataset.max);
+  el.setCustomValidity(codePoints(el.value.trim()) > max ? `Máximo ${max} caracteres.` : "");
+});
+
 /** Clave de idempotencia de la consola: SHA-256 en hexadecimal de «operación:call_id». */
 async function idempotencyKey(op, callId) {
   if (!crypto.subtle) throw new Error("El navegador no permite calcular la clave: abre la consola por HTTPS o en 127.0.0.1.");
@@ -70,7 +84,7 @@ async function api(method, path, body, idemKey) {
 /* ---------- Formularios con identificador de llamada ---------- */
 function callIdField(prefix) {
   return `<div class="field"><label for="callid">Identificador de llamada <span class="hint">(call_id: misma acción reintentada, mismo identificador)</span></label>
-    <div class="row"><input type="text" id="callid" value="${prefix}_${randomSuffix()}" maxlength="64" autocomplete="off">
+    <div class="row"><input type="text" id="callid" value="${prefix}_${randomSuffix()}" data-max="64" autocomplete="off">
     <button class="btn secondary fixed" type="button" id="callid-new">Nuevo</button></div>
     <div class="key" id="callid-key" aria-live="polite"></div></div>`;
 }
@@ -83,7 +97,11 @@ function bindCallId(op, prefix) {
     catch (e) { out.innerHTML = `<span class="error">${esc(e.message)}</span>`; }
   };
   input.addEventListener("input", upd);
-  $("#callid-new").addEventListener("click", () => { input.value = `${prefix}_${randomSuffix()}`; upd(); });
+  // Con el evento, y no con upd() a secas, también se retira la marca de data-max si la había.
+  $("#callid-new").addEventListener("click", () => {
+    input.value = `${prefix}_${randomSuffix()}`;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   upd();
 }
 function showResult(el, ok, body, extra = "") {
@@ -109,7 +127,7 @@ const views = {};
 views.collections = {
   title: "Colecciones", sub: "Agrupaciones lógicas del catálogo. No generan ninguna operación.",
   render: () => `<div class="card"><form id="f">
-      <div class="field"><label for="name">Nombre</label><input type="text" id="name" maxlength="64" placeholder="Armería" autocomplete="off" required></div>
+      <div class="field"><label for="name">Nombre</label><input type="text" id="name" data-max="64" placeholder="Armería" autocomplete="off" required></div>
       ${callIdField("col")}
       <button class="btn" type="submit">Crear colección</button></form><div id="result"></div></div>
     <div class="card"><h2>Colecciones</h2><div id="list"></div></div>`,
@@ -135,16 +153,16 @@ views.items = {
   render: () => `<div class="card"><form id="f">
     <div class="grid2">
       <div class="field"><label for="col">Colección</label><select id="col" required></select></div>
-      <div class="field"><label for="name">Nombre <span class="hint">(1..32)</span></label><input type="text" id="name" maxlength="32" autocomplete="off" required></div>
-      <div class="field"><label for="symbol">Símbolo <span class="hint">(1..10)</span></label><input type="text" id="symbol" maxlength="10" autocomplete="off" required></div>
-      <div class="field"><label for="uri">URI <span class="hint">(opcional, máx. 200)</span></label><input type="text" id="uri" maxlength="200" autocomplete="off"></div>
+      <div class="field"><label for="name">Nombre <span class="hint">(1..32)</span></label><input type="text" id="name" data-max="32" autocomplete="off" required></div>
+      <div class="field"><label for="symbol">Símbolo <span class="hint">(1..10)</span></label><input type="text" id="symbol" data-max="10" autocomplete="off" required></div>
+      <div class="field"><label for="uri">URI <span class="hint">(opcional, máx. 200)</span></label><input type="text" id="uri" data-max="200" autocomplete="off"></div>
     </div>
     <div class="field pairs"><label>Cualidades <span class="hint">— atributos del <em>tipo</em>, no del ejemplar. Máximo 8 pares.</span></label>
       <div id="pairs"></div>
       <button class="btn secondary small" type="button" id="addpair">Añadir cualidad</button> <span class="muted" id="pcount"></span></div>
     <h2>Existencias iniciales</h2>
     <div class="grid2">
-      <div class="field"><label for="holder">Tenedor que las recibe <span class="hint">(identificador del jugador en el juego)</span></label><input type="text" id="holder" value="game-reserve" maxlength="64" autocomplete="off" required></div>
+      <div class="field"><label for="holder">Tenedor que las recibe <span class="hint">(identificador del jugador en el juego)</span></label><input type="text" id="holder" value="game-reserve" data-max="64" autocomplete="off" required></div>
       <div class="field"><label for="amount">Cantidad <span class="hint">(entero ≥ 1)</span></label><input type="number" id="amount" min="1" step="1" value="1" required></div>
     </div>
     ${callIdField("item")}
@@ -155,7 +173,7 @@ views.items = {
     const count = () => { const n = pairs.children.length; $("#pcount").textContent = `${n} de 8`; $("#addpair").disabled = n >= 8; };
     const add = (k = "", v = "") => {
       const d = document.createElement("div"); d.className = "pair";
-      d.innerHTML = `<input type="text" placeholder="clave" maxlength="32" value="${esc(k)}" aria-label="Clave"><input type="text" placeholder="valor" maxlength="64" value="${esc(v)}" aria-label="Valor"><button class="btn secondary small" type="button" aria-label="Quitar">✕</button>`;
+      d.innerHTML = `<input type="text" placeholder="clave" data-max="32" value="${esc(k)}" aria-label="Clave"><input type="text" placeholder="valor" data-max="64" value="${esc(v)}" aria-label="Valor"><button class="btn secondary small" type="button" aria-label="Quitar">✕</button>`;
       d.lastChild.addEventListener("click", () => { d.remove(); count(); });
       pairs.append(d); count();
     };
@@ -258,6 +276,14 @@ function steps(op) {
     return `<span class="${cls}">${s}</span>`;
   }).join("")}${op.state === "failed" ? `<span class="bad">failed</span>` : ""}</div>`;
 }
+/* Una cuenta de la cadena, enlazada al explorador si el backend da la URL. `short` la recorta para una tabla. */
+function addressLink(a, short = false) {
+  const text = short ? `${a.address.slice(0, 6)}…${a.address.slice(-4)}` : a.address;
+  return a.explorer_url
+    ? `<a href="${esc(a.explorer_url)}" target="_blank" rel="noopener noreferrer" class="mono" title="${esc(a.address)}">${esc(text)}</a>`
+    : `<span class="mono" title="${esc(a.address)}">${esc(text)}</span>`;
+}
+
 function explorer(op) {
   if (!op.explorer_url) return `<span class="muted">—</span>`;
   return `<a href="${esc(op.explorer_url)}" target="_blank" rel="noopener noreferrer" class="mono">${esc(op.signature.slice(0, 12))}…</a>`;
@@ -283,9 +309,11 @@ views.inventory = {
       out.innerHTML = `<p class="muted spaced">Consultando…</p>`;
       try {
         const { body } = await api("GET", `/holders/${encodeURIComponent(ref)}/items`);
-        out.innerHTML = `<h2>${esc(body.external_id)} <span class="mono muted">${esc(body.holder_id)}</span></h2>` + (body.items.length
-          ? `<table><tr><th>Ítem</th><th>Cualidades</th><th class="num">Cantidad</th></tr>${body.items.map(r =>
-            `<tr><td>${esc(r.name)} <span class="muted">(${esc(r.symbol)})</span><div class="mono muted">${esc(r.item_id)}</div></td><td>${qualitiesHtml(r.qualities)}</td><td class="num">${r.amount}</td></tr>`).join("")}</table>`
+        out.innerHTML = `<h2>${esc(body.external_id)} <span class="mono muted">${esc(body.holder_id)}</span></h2>
+          <p class="small">Cuenta en la cadena: ${addressLink(body.account)}</p>` + (body.items.length
+          ? `<table><tr><th>Ítem</th><th>Cualidades</th><th>Mint</th><th class="num">Cantidad</th></tr>${body.items.map(r =>
+            `<tr><td>${esc(r.name)} <span class="muted">(${esc(r.symbol)})</span><div class="mono muted">${esc(r.item_id)}</div></td><td>${qualitiesHtml(r.qualities)}</td><td>${r.mint ? addressLink(r.mint, true) : `<span class="muted">—</span>`}</td><td class="num">${r.amount}</td></tr>`).join("")}</table>
+            <p class="muted small">Para verificarlo sin fiarse de este backend: en el explorador, la cuenta del jugador tiene cada mint con esa cantidad, y la autoridad del mint es la cuenta Game de la vista Despliegue.</p>`
           : `<p class="muted">Inventario vacío.</p>`);
       } catch (err) {
         out.innerHTML = `<p class="error spaced">${esc(err.message)}</p>`;
@@ -301,9 +329,7 @@ views.deployment = {
     <p class="muted small">El juego lo identifica su <span class="mono">game_id</span>, del que sale la cuenta Game. El nombre del estudio sólo se muestra: no va a la cadena.</p>`,
   async mount() {
     const d = await loadDeployment();
-    const account = (label, a, extra = "") => `<tr><th>${esc(label)}</th><td>${a.explorer_url
-      ? `<a href="${esc(a.explorer_url)}" target="_blank" rel="noopener noreferrer" class="mono">${esc(a.address)}</a>`
-      : `<span class="mono">${esc(a.address)}</span>`}${extra}</td></tr>`;
+    const account = (label, a, extra = "") => `<tr><th>${esc(label)}</th><td>${addressLink(a)}${extra}</td></tr>`;
     setHtml($("#dep"), `<table>
       <tr><th>Juego</th><td class="mono">${esc(d.game_id)}</td></tr>
       <tr><th>Estudio</th><td>${d.studio_name ? esc(d.studio_name) : `<span class="muted">sin nombre (CHAIN_STUDIO_NAME)</span>`}</td></tr>
