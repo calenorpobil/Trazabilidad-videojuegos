@@ -23,8 +23,9 @@ marcha.
 
 El responsable del proyecto decidió el 6 de octubre **volver a escribir el cliente en Rust como
 GDExtension** (`godot-chain`), revirtiendo el recorte más grande de la sección 2. El desarrollo
-detallado de esa decisión —toolchain de Android, estructura, CI, presupuesto— está en
-`docs/juego/arquitectura-cliente-rust.md`, que no la reabre. Esta revisión traslada a la propuesta lo que
+detallado de esa decisión —toolchain de Android, estructura, CI, presupuesto— estaba en
+`docs/juego/arquitectura-cliente-rust.md`, que no la reabre; salió del repositorio con *Nidada* el 25 de
+noviembre y sigue en el historial de git. Esta revisión traslada a la propuesta lo que
 cambia: secciones 2, 3, 4.6, 6, 8, 9, 10, 11, 12, 13, 14 y 15. **No cambia:** el backend (TypeScript),
 el contrato HTTP (congelado), el hito de la sección 7, y los invariantes 1, 2, 3, 5, 6, 7 y 8 de
 `CLAUDE.md`. Lo que queda abierto es la **Q7** (sección 14): las horas extra.
@@ -63,7 +64,8 @@ reducida. El plan de la sección 8 se ordena por esa fecha.
 Por último, el responsable decide **volver al addon en GDScript puro**, revirtiendo la GDExtension en Rust del
 6 de octubre, y fija su dedicación en **2 h diarias, 6 días a la semana**. Son unas 40 h hasta el 29 de
 noviembre, así que se aplica la línea de corte desde el principio (8.1) y el presupuesto queda en **unas
-44 h**. Rust sigue sólo en *Nidada*, y su documento pasa a `docs/juego/`. Las menciones a Rust en las
+44 h**. Rust sigue sólo en *Nidada*, y su documento pasa a `docs/juego/`, que salió del repositorio con
+*Nidada* el 25 de noviembre. Las menciones a Rust en las
 revisiones anteriores son historia.
 
 ### Revisión del 8 de noviembre de 2026

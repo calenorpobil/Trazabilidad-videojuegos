@@ -6,7 +6,7 @@ repositorio y un vídeo de 5 minutos** (revisión del 21 de noviembre): no hay m
 
 | Entregable | Estado | Dónde |
 |---|---|---|
-| Repositorio público | Hecho | `main` es la rama de entrega (`f85d435`) |
+| Repositorio público | Hecho | `main` es la rama de entrega |
 | `LICENSE` | Hecho | `LICENSE` declara la licencia dual y apunta a `LICENSE-MIT` y `LICENSE-APACHE` |
 | 5 tests o más | Hecho | Unos 200 en el backend, 30 del programa con LiteSVM, 15 del servidor de juego y la suite del addon |
 | Programa Anchor en devnet, Program ID en el README | Hecho | README, «Programa `chain-assets`» |
