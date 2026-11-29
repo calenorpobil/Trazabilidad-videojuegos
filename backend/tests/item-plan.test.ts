@@ -2,7 +2,7 @@
  * Decision de tamano al crear un tipo (propuesta, revision del 8-nov-2026): una transaccion, dos o
  * rechazo, midiendo la transaccion serializada.
  *
- * Los casos salen de V10 y V13 (`verificaciones.md`), con los mismos datos que los tests del
+ * Los casos salen de lo medido en OC1 y OC2 (8-nov-2026), con los mismos datos que los tests del
  * programa en Rust (`sword`, `minimal_with_max_pairs` y `max_item`). Los bytes esperados son los
  * que midio Rust: que coincidan comprueba que el cliente generado serializa igual que el programa.
  */

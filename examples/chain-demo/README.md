@@ -10,7 +10,7 @@ cualquier jugador podría crearse lo que quisiera.
 
 Las transferencias van del juego al servidor de juego de ejemplo (`examples/game-server`), que decide que quien
 da es el jugador A y las reenvía al backend con el `write_key`. Las lecturas van directas al backend con el
-`read_token`. En devnet `applied` y `settled` llegan casi a la vez (verificaciones, V18).
+`read_token`. En devnet `applied` y `settled` llegan casi a la vez.
 
 `addons/godot_chain` es una copia de `addon/addons/godot_chain`, como la tendría cualquier juego. La CI
 comprueba que las dos son idénticas: si cambias el addon, cópialo de nuevo.

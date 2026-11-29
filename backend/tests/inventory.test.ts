@@ -35,7 +35,7 @@ const FIXTURE = JSON.parse(
 ) as Fixture;
 const FIXTURE_BYTES = Uint8Array.from(getBase64Encoder().encode(FIXTURE.data));
 
-/** El `collection_id` que genero aquella ejecucion: esta en los bytes, no en `verificaciones.md`. */
+/** El `collection_id` que genero aquella ejecucion: esta en los bytes de la cuenta. */
 const FIXTURE_COLLECTION = 'col_xR2SNQ2Am7QiZC1a';
 
 const ALICE = '9iSwm7eB94k9GL7fEnJCBZa3NvqGiSX7uAv1pzUC2NJp' as Address;

@@ -1,5 +1,5 @@
 {
-  "_comment": "getAccountInfo de devnet, 9-nov-2026: mint creado por npm run test:devnet en el bloque 3 (verificaciones, V15). No editar a mano.",
+  "_comment": "getAccountInfo de devnet, 9-nov-2026: mint creado por npm run test:devnet en el bloque 3. No editar a mano.",
   "address": "BFiApoiWA2KKLEZ4RQxxHmktAnVVMonUD1eSA4pHtCLu",
   "gameId": "b3-1794147458",
   "itemId": "itm_vUfoe78NHFq3zQnQ",

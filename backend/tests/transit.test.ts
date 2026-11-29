@@ -1,7 +1,7 @@
 /**
  * Firma de la autoridad en OpenBao Transit (P12, opcion B): lectura de la clave, eleccion de version,
  * firma verificada y fallos. Contra el Transit falso de `fake-transit.ts`; la prueba contra un
- * OpenBao real y devnet esta en verificaciones, V23.
+ * OpenBao real y devnet se hizo a mano, el 21-nov-2026.
  */
 import { verify, createPublicKey } from 'node:crypto';
 import {
