@@ -12,7 +12,7 @@
  * backend y tenedores nombrados por su external_id, y con el bucle de seguimiento (`trackOnce`)
  * llevando cada operacion hasta `settled`. Por HTTP prueba tambien un tipo partido (P11), una
  * transferencia sin saldo suficiente (`409`) y una autoridad sin fondos (`503`). Imprime las firmas
- * para `verificaciones.md`.
+ * para comprobarlas en el explorador.
  *
  * El fichero de clave hace de autoridad del juego. En el backend la autoridad sale de la semilla
  * maestra (`keys.ts`, con sus vectores); aqui se usa un monedero con fondos para no tener que

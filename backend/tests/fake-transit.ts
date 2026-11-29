@@ -1,7 +1,7 @@
 /**
  * OpenBao Transit falso, en memoria, para los tests: una clave ed25519 con varias versiones y las dos
  * rutas que usa el backend (`GET keys/<nombre>` y `POST sign/<nombre>`), con la forma que da
- * OpenBao 2.7.2 (verificaciones, V23). Firma de verdad, con claves de `node:crypto`.
+ * OpenBao 2.7.2. Firma de verdad, con claves de `node:crypto`.
  */
 import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto';
 import type { FetchLike, TransitConfig } from '../src/transit.js';

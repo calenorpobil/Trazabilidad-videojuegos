@@ -83,8 +83,8 @@ Al empezar el bloque 2, el responsable cierra tres huecos de 4.3, 4.4 y 4.5:
 Queda abierta la **Q12** (sección 14): el tutor objeta que el backend custodie las claves. Mientras no
 responda, el bloque 2 deriva sólo la clave de la autoridad; la de los jugadores espera.
 
-Al cerrar OC1, el responsable decide **qué pasa cuando un tipo no cabe en una transacción**. Medido en OC1
-(`verificaciones.md`, V10): con todos los campos al máximo del contrato, `create_item` ocupa 1.457 bytes, y
+Al cerrar OC1, el responsable decide **qué pasa cuando un tipo no cabe en una transacción**. Medido en OC1:
+con todos los campos al máximo del contrato, `create_item` ocupa 1.457 bytes, y
 el límite de Solana son 1.232. Los casos normales caben de sobra (el típico ocupa 472). Se mantienen el
 contrato y los límites del programa, y el backend, antes de enviar, mide la transacción serializada:
 
@@ -97,8 +97,7 @@ Se implementa en el bloque 3.
 
 Al empezar el bloque 3, el responsable fija la semilla del mint de cada tipo: **`item_seed := SHA-256(item_id
 en UTF-8)`**, con el `item_id` completo (4.7). Cabe exacto en los 32 bytes de la semilla y hace el mint
-determinista. Para generar el cliente del programa, `@solana/kit` sube de 8.2.0 a 8.6.0
-(`verificaciones.md`, V14).
+determinista. Para generar el cliente del programa, `@solana/kit` sube de 8.2.0 a 8.6.0.
 
 ### Revisión del 12 de noviembre de 2026
 
@@ -107,8 +106,8 @@ determinista. Para generar el cliente del programa, `@solana/kit` sube de 8.2.0 
 endpoints de los bloques 3 y 4.
 
 El tutor sugiere además **gestionar las claves en el servidor con rotaciones** y mirar **OpenBao**
-(bifurcación de HashiCorp Vault, MPL-2.0). **Decisión aplazada por el responsable** (`verificaciones.md`,
-P12), y tomada el 21 de noviembre: la autoridad firma dentro de OpenBao (revisión del 21 de noviembre).
+(bifurcación de HashiCorp Vault, MPL-2.0). **Decisión aplazada por el responsable**
+(P12), y tomada el 21 de noviembre: la autoridad firma dentro de OpenBao (revisión del 21 de noviembre).
 Hay tres alcances posibles: sólo guardar la semilla en OpenBao; que la autoridad firme dentro de OpenBao
 (motor Transit, ed25519) y se rote con `rotate_authority`, lo que cambia 4.3; o dejarlo como trabajo futuro.
 
@@ -124,7 +123,7 @@ El responsable cierra también dos huecos:
 3. **P13: cuándo caduca una firma.** `operations` gana `last_valid_block_height`, que se guarda con la firma
    antes de enviar. Una operación es `failed` / `EXPIRED` cuando la altura finalizada supera esa cota y la firma no
    aparece. En el bloque 5 se fija además que la transacción se **simula antes de reclamar la clave**: si no se puede
-   pagar, `503` / `INSUFFICIENT_FUNDS`, y si no hay saldo, `409`, sin guardar la clave (`verificaciones.md`, V18). El
+   pagar, `503` / `INSUFFICIENT_FUNDS`, y si no hay saldo, `409`, sin guardar la clave. El
    contrato no cambia.
 
 ### Revisión del 16 de noviembre de 2026
@@ -149,14 +148,14 @@ cliente, sin comprobar nada. Cambian las secciones 3, 5, 6, 7 y 8.1, y la limita
 
 El tutor responde a la Q4 y a la Q11: «la entrega es actualizar el repo y hacer un vídeo de 5 minutos».
 **No hay memoria escrita, ni defensa, ni avances intermedios.** Lo que esta propuesta mandaba anotar «en la
-memoria» va al README o a `docs/seguimiento/verificaciones.md`. Cambian las secciones 8, 9, 10, 12, 13 y 14.
+memoria» va al README o a el registro de verificaciones, que se lleva fuera del repositorio. Cambian las secciones 8, 9, 10, 12, 13 y 14.
 
 ### Revisión del 21 de noviembre de 2026: la autoridad en OpenBao (P12)
 
 El responsable elige la opción B de P12, la que sugería el tutor en la Q12: **la autoridad firma dentro de
 OpenBao**, con una clave ed25519 del motor Transit, y se rota con `rotate_authority`. Antes se comprobó el
 riesgo que P12 ponía como condición: Transit 2.7.2 firma ed25519 puro sobre los bytes del mensaje, sin
-*prehash*, que es lo que valida Solana (verificaciones, V23).
+*prehash*, que es lo que valida Solana.
 
 1. **Dos firmantes posibles para la autoridad**, a elegir con `CHAIN_AUTHORITY_SIGNER`: `seed`, por defecto,
    la clave derivada de la semilla (como hasta ahora); o `transit`, una clave de OpenBao cuya parte privada
@@ -901,7 +900,7 @@ La alternativa, `npm audit fix --force`, bajaba `vitest` de la 5 a la 3.
 
 **No entran en la CI** los tests que tocan devnet. Éstos dependen de una red externa y de un faucet con límite: van en un script manual,
 `npm run test:devnet`, y su ejecución se documenta con capturas o firmas de transacción en
-`docs/seguimiento/verificaciones.md`.
+el registro de verificaciones, que se lleva fuera del repositorio.
 
 ---
 
@@ -1000,7 +999,7 @@ que nadie —empezando por el tribunal— las descubra por sorpresa.
 
 ## 13. Verificar antes de escribir código
 
-No decidas estos puntos: compruébalos, y anota en `docs/seguimiento/verificaciones.md` lo que encuentres **con la fecha**.
+No decidas estos puntos: compruébalos, y anota lo que encuentres **con la fecha** en el registro de verificaciones, que se lleva fuera del repositorio.
 
 **Ya verificado el 25 de agosto de 2026:**
 
@@ -1093,8 +1092,8 @@ Solana sobre la extensión de metadatos y el código de la interfaz `token-metad
 
 ## 14. Preguntas para el tutor, que no debes responder tú
 
-La lista viva, con lo que ya han resuelto las instrucciones de entrega, está en
-`docs/seguimiento/preguntas-tutor.md`. **No queda ninguna abierta.**
+La lista viva, con lo que ya han resuelto las instrucciones de entrega, se lleva fuera
+del repositorio. **No queda ninguna abierta.**
 
 La **Q12** quedó resuelta el 12 de noviembre: basta el modelo custodial (revisión del 12 de noviembre). La **Q4**
 y la **Q11**, el 21 de noviembre: la entrega es el repositorio actualizado y un vídeo de 5 minutos, sin memoria,

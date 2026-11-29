@@ -3,7 +3,7 @@
  * 21 de noviembre de 2026). La clave privada no sale nunca de OpenBao: el backend le manda los bytes
  * del mensaje de la transaccion y recibe la firma.
  *
- * Comprobado contra OpenBao 2.7.2 (verificaciones, V23):
+ * Comprobado contra OpenBao 2.7.2 el 21-nov-2026:
  * - Una clave `ed25519` firma ed25519 **puro** sobre los bytes de `input`, sin *prehash*: es lo que
  *   valida Solana. La firma llega como `vault:v<version>:<base64 de 64 bytes>`.
  * - `GET /v1/<mount>/keys/<nombre>` da, por version, `public_key` en base64 (32 bytes).

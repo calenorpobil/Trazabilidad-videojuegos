@@ -5,7 +5,7 @@ name: CI
 #
 # Los tests que tocan devnet NO entran aqui: dependen de una red externa y de un
 # faucet con limite. Van en `npm run test:devnet`, ejecutado a mano, y su resultado
-# se documenta en docs/seguimiento/verificaciones.md.
+# se anota a mano, con fecha, fuera del repositorio.
 
 on:
   push:
@@ -172,7 +172,7 @@ jobs:
           key: program-${{ env.SOLANA_VERSION }}-${{ env.ANCHOR_VERSION }}-${{ hashFiles('Cargo.lock') }}
           restore-keys: program-${{ env.SOLANA_VERSION }}-${{ env.ANCHOR_VERSION }}-
 
-      # Las crates de agave que arrastra litesvm piden rustc >= 1.98.1 (verificaciones, V5).
+      # Las crates de agave que arrastra litesvm piden rustc >= 1.98.1 (comprobado el 8-nov-2026).
       - name: Instalar Solana y Anchor
         run: |
           rustup update stable --no-self-update

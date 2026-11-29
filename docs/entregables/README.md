@@ -495,8 +495,8 @@ commits llevan la línea `Co-Authored-By` de Claude. Cómo se ha usado:
   su fuente.
 - **Tests antes que la implementación** en los dos sitios donde un error es caro y silencioso: los vectores
   fijos de derivación de claves y el invariante de firmante único.
-- **Las decisiones son del autor.** El modelo propone opciones con sus costes (las preguntas P1 a P14 de las
-  verificaciones); el autor elige, y lo que no le corresponde decidir a ninguno de los dos va al tutor.
+- **Las decisiones son del autor.** El modelo propone opciones con sus costes (las preguntas P1 a P14); el
+  autor elige, y lo que no le corresponde decidir a ninguno de los dos va al tutor.
 
 ## Autor
 

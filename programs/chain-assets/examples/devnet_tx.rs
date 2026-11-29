@@ -1,7 +1,7 @@
 //! Construye y firma una transacción de `chain-assets` para enviarla a devnet a mano, con
 //! `scripts/devnet-smoke.sh`. No envía nada: imprime la transacción en base64 por la salida
-//! estándar y las direcciones derivadas por la de errores. Sirve para P1, P6 y P7
-//! (`docs/seguimiento/verificaciones.md`) sin meter un cliente RPC en el programa.
+//! estándar y las direcciones derivadas por la de errores. Sirve para las comprobaciones
+//! en devnet sin meter un cliente RPC en el programa.
 //!
 //! Uso:
 //!   devnet_tx <keypair.json> <blockhash> init <game_id>

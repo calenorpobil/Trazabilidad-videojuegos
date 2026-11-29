@@ -1,5 +1,5 @@
 /**
- * Genera el cliente TypeScript de `chain-assets` a partir de su IDL (P3 y P10, verificaciones.md).
+ * Genera el cliente TypeScript de `chain-assets` a partir de su IDL.
  *
  * El IDL sale de `anchor build`, que sólo funciona en WSL (V5). Se copia a mano a
  * `backend/idl/chain_assets.json` y se versiona, igual que el cliente generado en
